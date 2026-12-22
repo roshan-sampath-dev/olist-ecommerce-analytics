@@ -6,9 +6,7 @@ __pycache__/
 # Jupyter
 .ipynb_checkpoints/
 
-# Data files - keep raw Kaggle data out of GitHub
-data/raw/
-data/processed/
+
 
 # Secrets
 .env
