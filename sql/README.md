@@ -11,14 +11,14 @@ This folder contains a PostgreSQL 18 schema definition, read-only validation que
 
 The nine CSVs have already been imported in the project database. These scripts document the desired source schema and are intended for controlled setup of a new schema. They have **not** been executed against the live database. `CREATE TABLE IF NOT EXISTS` does not alter an existing table to match a changed definition. Before applying DDL to an existing import, compare the live definitions with `schema/02_create_tables.sql`; do not recreate or overwrite imported tables.
 
-The original repository contained `schema/01_create_tables.sql`. That path is retained as a comment-only compatibility note; canonical table definitions are in `schema/02_create_tables.sql`.
+The canonical table definitions are in `schema/02_create_tables.sql`. The redundant empty legacy `schema/01_create_tables.sql` file was removed to avoid an ambiguous execution order.
 
 ## Script execution order
 
 For a new/empty `raw` schema, review the scripts and run in this order:
 
 1. `schema/01_create_schema.sql`
-2. `schema/02_create_tables.sql`
+2. `schema/02_create_tables.sql` (for a new/empty database only; it does not migrate existing tables)
 3. `validation/01_data_quality_checks.sql` — inspect the result sets.
 4. `schema/03_primary_keys.sql` — key candidates were checked against the supplied CSV snapshots; confirm the target tables contain the same rows.
 5. `schema/04_foreign_keys.sql` — each constraint has an orphan pre-check and is skipped with a notice if violations remain.
@@ -26,7 +26,7 @@ For a new/empty `raw` schema, review the scripts and run in this order:
 7. `schema/06_schema_documentation.sql`
 8. Run analysis scripts in `analysis/` as needed.
 
-The key/constraint and index files contain DDL and change the database when run. The primary-key script skips tables that already have a primary key; it does not verify that an existing key uses the recommended columns. Inspect live constraints before running it. The validation and analysis files contain read-only `SELECT` statements. No script drops tables, truncates data, or deletes records.
+The key/constraint and index files contain DDL and change the database when run. The primary-key script verifies existing PK columns, checks candidate-key NULLs and duplicates, and raises an exception rather than silently accepting a mismatched key. The foreign-key script checks for blank/orphan references before adding constraints. Still inspect live constraints before applying either script; an existing same-named FK should be checked against its intended definition. The validation and analysis files contain read-only `SELECT` statements. No script drops tables, truncates data, or deletes records.
 
 ### Example `psql` usage
 
@@ -112,3 +112,14 @@ sql/
     ├── 03_product_analysis.sql
     └── 04_business_kpis.sql
 ```
+
+
+## Existing database warning and live-schema audit
+
+The original database was created/imported using earlier table definitions (for example, ZIP prefixes may be integer columns). The current schema DDL uses text ZIP prefixes to preserve leading zeroes. **Do not run `02_create_tables.sql` expecting it to alter existing tables.** `CREATE TABLE IF NOT EXISTS` only creates missing tables; it does not change columns or data types.
+
+Use `validation/02_live_schema_audit.sql` to inspect actual columns and constraints in the connected database. Any type normalization should be planned as a separate migration with backups and explicit casts; these files do not automatically migrate or rewrite the imported source tables.
+
+## KPI naming correction
+
+`delivered_order_share_pct` means delivered orders divided by all orders. It is a status share, not a true delivery success rate among eligible shipments and not an on-time delivery metric. Cancellation rate uses all orders as its denominator. Item revenue excludes freight, and recorded payment value is reported separately.

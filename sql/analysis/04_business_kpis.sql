@@ -1,6 +1,10 @@
--- Portfolio KPI definitions in a single summary row.
--- Order status counts use raw.orders. Revenue/freight/AOV below use delivered
--- orders and item-level price/freight. Payment value is reported separately.
+-- Portfolio KPI summary.
+-- The delivered/total ratio is named delivered_order_share_pct, not "delivery
+-- rate": status counts alone do not measure successful delivery among eligible
+-- shipments or delivery timeliness.
+-- Revenue and AOV use item price on delivered orders; freight is separate.
+-- Payment value is a distinct accounting measure and is not added to revenue.
+
 WITH order_status_summary AS (
     SELECT
         COUNT(*) AS total_orders,
@@ -36,7 +40,7 @@ SELECT
     s.delivered_orders,
     s.canceled_orders,
     s.unavailable_orders,
-    ROUND(100.0 * s.delivered_orders / NULLIF(s.total_orders, 0), 2) AS delivery_rate_pct,
+    ROUND(100.0 * s.delivered_orders / NULLIF(s.total_orders, 0), 2) AS delivered_order_share_pct,
     ROUND(100.0 * s.canceled_orders / NULLIF(s.total_orders, 0), 2) AS cancellation_rate_pct,
     d.delivered_orders_with_items,
     d.delivered_item_revenue,
