@@ -1,0 +1,3 @@
+-- Legacy path retained from the existing repository to avoid removing a file.
+-- Canonical table DDL is now in 02_create_tables.sql to match the documented
+-- execution sequence. This compatibility note intentionally contains no DDL.

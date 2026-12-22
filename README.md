@@ -1,126 +1,111 @@
-# Olist E-Commerce Analytics & Business Intelligence
+# Olist Brazilian E-Commerce Analytics
 
-An end-to-end data analytics portfolio project exploring sales performance, customer purchasing behavior, product categories, delivery performance, and customer value using the Brazilian Olist E-Commerce dataset.
+An end-to-end Data Analyst portfolio project examining the Brazilian E-Commerce Public Dataset by Olist. The notebook explores order fulfillment, sales, freight, monthly performance, product categories, customer purchase behavior, and customer retention segments.
 
-The project demonstrates practical data analysis skills using Python, Pandas, SQL, PostgreSQL, and Power BI.
+**Repository:** https://github.com/roshan-sampath-dev/olist-ecommerce-analytics
 
-## Project Objectives
+## Business Problem
 
-- Analyze e-commerce revenue and order trends.
-- Identify high-performing product categories.
-- Evaluate customer purchasing frequency and spending behavior.
-- Investigate order delivery performance and operational issues.
-- Segment customers using Recency, Frequency, and Monetary (RFM) analysis.
-- Develop business insights and data-driven recommendations.
+An e-commerce marketplace needs a clear view of historical commercial performance and customer behavior to support product, sales, and retention decisions. This project answers:
+
+- What share of orders is delivered, canceled, or unavailable?
+- How do item revenue and freight charges compare?
+- How has monthly revenue and delivered-order volume changed?
+- Which product categories contribute the most delivered-order revenue?
+- How concentrated is customer purchase frequency and revenue?
+- Which customer groups should be prioritized for retention or win-back activity?
+
+## Analytical Objectives
+
+- Assess order status and delivery completeness.
+- Distinguish item revenue, freight value, payment value, average order value, and order counts.
+- Evaluate monthly and category-level performance.
+- Identify one-time and repeat customers using `customer_unique_id`.
+- Create RFM customer segments from delivered orders.
+- Document data-quality limitations and reproducible KPI definitions.
 
 ## Dataset
 
-**Brazilian E-Commerce Public Dataset by Olist**
+The project uses the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), a public marketplace dataset covering approximately 100,000 orders.
 
-Source: https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
+The raw data includes:
 
-The dataset contains approximately 100,000 orders from a Brazilian e-commerce marketplace, with information about customers, orders, products, sellers, payments, reviews, and delivery.
-
-### Dataset Tables
-
-| Dataset | Description |
+| Dataset | Primary analytical role |
 |---|---|
-| Customers | Customer identifiers and location |
-| Orders | Order dates and order status |
-| Order Items | Products, prices, and freight |
-| Payments | Payment methods and payment values |
-| Reviews | Customer feedback and ratings |
-| Products | Product attributes and categories |
-| Sellers | Seller identifiers and location |
-| Geolocation | Brazilian postal code coordinates |
-| Category Translation | Portuguese to English category names |
+| Orders | Order status and purchase/delivery timestamps |
+| Customers | Unique customer identity and location |
+| Order items | Item price, freight, product, and seller |
+| Payments | Payment type and transaction value |
+| Reviews | Review scores and optional comments |
+| Products | Product attributes and Portuguese category names |
+| Sellers | Seller identity and location |
+| Geolocation | Postal-prefix location coordinates |
+| Category translation | Portuguese-to-English category names |
 
-## Technology Stack
+See [data/README.md](data/README.md) for file-level details and reproducibility instructions.
 
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Jupyter Notebook
-- PostgreSQL
-- SQL
-- Power BI
+## Tools and Technologies
+
+- Python and Jupyter Notebook
+- Pandas and NumPy
+- Matplotlib and Seaborn
 - Git and GitHub
+- SQL and PostgreSQL for planned database analysis
+- Power BI for planned dashboard reporting
 
 ## Project Structure
 
 ```text
 olist-ecommerce-analytics/
 ├── data/
-│   ├── raw/                 # Original Olist CSV datasets
-│   └── processed/           # Cleaned and analysis-ready data
+│   ├── raw/                         # Original Olist CSV source files
+│   ├── processed/                   # Cleaned analytical orders dataset
+│   └── README.md                    # Dataset and data-quality documentation
 ├── notebooks/
-│   └── 01_data_exploration.ipynb
-├── sql/                     # SQL analysis queries (planned)
-├── src/                     # Reusable Python scripts (planned)
-├── powerbi/                 # Power BI dashboard (planned)
-├── reports/                 # Final analytical reports (planned)
+│   └── 01_data_exploration.ipynb   # Main end-to-end analysis
+├── sql/                             # SQL analysis area
+├── src/                             # Reusable Python code area
+├── powerbi/                         # Power BI deliverables area
+├── reports/                         # Reports and exports area
 ├── README.md
 ├── requirements.txt
 └── .gitignore
 ```
 
-## Analysis Completed
+The SQL, source-code, Power BI, and reports directories are reserved for future deliverables and do not yet contain completed project assets.
 
-### 1. Data Exploration and Quality Assessment
+## Key Notebook Findings
 
-- Loaded and explored the nine original dataset tables.
-- Reviewed dataset dimensions, column types, and missing values.
-- Investigated order statuses and delivery date completeness.
-- Created a cleaned orders dataset while preserving the original data.
+All figures below are from the existing notebook outputs and use the notebook's stated definitions.
 
-### 2. Sales Performance Analysis
+- The order dataset contains 99,441 records; 96,478 are delivered and 625 are canceled.
+- The calculated delivery rate is 97.02%, and the cancellation rate is 0.63%.
+- Item revenue totals R$ 13,591,643.70.
+- Total freight value totals R$ 2,251,909.54.
+- Average item-based order value is R$ 137.75.
+- Credit card is the most frequent recorded payment type.
+- 2017-11 is the highest-revenue month in the displayed monthly item-revenue table at R$ 1,010,271.37.
+- `beleza_saude`, `relogios_presentes`, and `cama_mesa_banho` lead the displayed top-ten delivered-order category ranking.
+- All-order customer-frequency analysis identifies 93,099 one-time customers and 2,997 repeat customers; the repeat-purchase rate is 3.12%.
+- In delivered-order RFM analysis, one-time customers represent 96.9997% and repeat customers 3.0003% of unique customers.
+- Recent High Spenders and Previously High Value contribute approximately 78.02% of displayed RFM monetary revenue.
 
-- Analyzed monthly revenue and order trends.
-- Evaluated order value and freight costs.
-- Identified top-performing product categories by revenue.
+These are historical exploratory findings, not forecasts or causal estimates.
 
-### 3. Customer Behavior Analysis
+## Visualizations
 
-- Analyzed customer purchasing frequency.
-- Identified one-time and repeat customers.
-- Compared spending patterns and revenue contributions across customer groups.
+The notebook includes professional charts for:
 
-### 4. RFM Customer Segmentation
+- Monthly item revenue and delivered-order volume
+- Revenue compared with order volume
+- Top product categories
+- Customer order-frequency distribution
+- Customer item-revenue distribution
+- Repeat-versus-one-time customer metrics
+- RFM customer-segment counts
+- RFM segment revenue contributions
 
-Developed customer segments using:
-
-- **Recency:** How recently a customer purchased.
-- **Frequency:** How often a customer purchased.
-- **Monetary:** How much a customer spent.
-
-Created rule-based customer segments to investigate customer value and potential retention opportunities.
-
-## Preliminary Business Insights
-
-- Repeat customers represent approximately 3% of the delivered-order customer base.
-- Repeat customers spend approximately 1.88 times as much on average as one-time customers in the delivered-order analysis.
-- The two largest rule-based customer segments account for approximately 78% of analyzed customer revenue.
-- Health and beauty, watches and gifts, and bed/bath/table categories are among the leading categories by delivered-order item revenue.
-- The dataset contains incomplete delivery timestamps and a small number of non-delivered orders that require careful treatment during performance analysis.
-
-These are exploratory findings and should be interpreted in the context of the dataset's historical period and analytical definitions.
-
-## Project Roadmap
-
-- [x] Dataset loading and exploration
-- [x] Data quality assessment
-- [x] Initial data cleaning
-- [x] Sales and order analysis
-- [x] Customer frequency analysis
-- [x] RFM segmentation
-- [ ] PostgreSQL database design and data loading
-- [ ] SQL business analysis
-- [ ] Power BI dashboard development
-- [ ] Final business report and recommendations
-
-## How to Run
+## Setup and Execution
 
 ### 1. Clone the repository
 
@@ -129,50 +114,59 @@ git clone https://github.com/roshan-sampath-dev/olist-ecommerce-analytics.git
 cd olist-ecommerce-analytics
 ```
 
-### 2. Create a Python virtual environment
+### 2. Create a virtual environment
 
 ```bash
 python -m venv .venv
 ```
 
-### 3. Activate the environment
-
-Windows PowerShell:
+Activate on Windows PowerShell:
 
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-### 4. Install dependencies
+### 3. Install dependencies
 
 ```bash
-pip install -r requirements.txt
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -m ipykernel install --user --name olist-ecommerce --display-name "Olist E-Commerce"
 ```
 
-### 5. Explore the notebook
+### 4. Run the notebook
 
-Open the following notebook in Jupyter or VS Code:
+Open [notebooks/01_data_exploration.ipynb](notebooks/01_data_exploration.ipynb) in Jupyter Lab or VS Code, select the `Olist E-Commerce` kernel, and run all cells from a fresh kernel.
 
-`notebooks/01_data_exploration.ipynb`
+The notebook uses paths relative to the `notebooks/` directory. Keeping the notebook in this location and the data in `data/raw/` and `data/processed/` preserves the expected paths.
 
-The raw and processed CSV files are included in the repository.
+## Data Quality and Limitations
 
-## Project Limitations
+- Review comment fields contain many missing values.
+- The geolocation dataset contains duplicate rows; it is not used for the current sales conclusions.
+- Some order records have missing approval or delivery timestamps.
+- Eight delivered orders show missing customer delivery dates.
+- Monthly series include partial periods, including 2016-09 and 2018-09.
+- Item revenue excludes freight, taxes, discounts, refunds, profit, and accounting adjustments.
+- RFM segmentation is descriptive and rule-based, not a validated predictive model.
+- No external campaign, cost, margin, or current-market data is included.
 
-- The analysis uses historical marketplace data rather than current e-commerce activity.
-- Customer segments are rule-based and descriptive, not validated predictive models.
-- The dataset does not provide all business costs needed to calculate true profit.
-- Incomplete final-period data and missing timestamps may affect trend and delivery analyses.
-- Revenue metrics are defined by the selected order-item and delivery filters; they should not automatically be interpreted as accounting revenue.
+## Project Roadmap
+
+- [x] Dataset loading and inventory
+- [x] Data quality assessment
+- [x] Order and sales analysis
+- [x] Monthly performance analysis
+- [x] Product-category analysis
+- [x] Customer frequency analysis
+- [x] RFM customer segmentation
+- [ ] SQL database design and business queries
+- [ ] Reusable Python pipeline
+- [ ] Power BI dashboard
+- [ ] Cohort, profit, refund, and retention analysis
 
 ## Author
 
 **Roshan Sampath**
 
-Aspiring Data Analyst | Software Engineer
-
 GitHub: https://github.com/roshan-sampath-dev
-
----
-
-*This project is developed for practical data analytics learning, portfolio development, and business intelligence demonstration.*

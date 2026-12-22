@@ -1,16 +1,41 @@
 # Python
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
 .venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
 
 # Jupyter
 .ipynb_checkpoints/
+*backup*.ipynb
 
-
+# Local backup copies
+*_backup_*
+*.backup
 
 # Secrets
 .env
+*.pem
+*.key
+credentials*.json
+service-account*.json
 *.log
 
 # VS Code
 .vscode/
+
+# OS and temporary files
+.DS_Store
+Thumbs.db
+*.tmp
+*.temp
