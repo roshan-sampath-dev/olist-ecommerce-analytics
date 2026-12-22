@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data files - keep raw Kaggle data out of GitHub
+data/raw/
+data/processed/
+
+# Secrets
+.env
+*.log
+
+# VS Code
+.vscode/
