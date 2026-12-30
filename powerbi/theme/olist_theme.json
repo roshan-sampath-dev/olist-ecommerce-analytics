@@ -1,0 +1,111 @@
+{
+  "name": "Olist Professional Analytics",
+  "dataColors": [
+    "#12B8A6",
+    "#14283F",
+    "#4F86C6",
+    "#F4A261",
+    "#E76F51",
+    "#8A9A5B",
+    "#7B61A8",
+    "#5C677D"
+  ],
+  "background": "#F2F5F9",
+  "foreground": "#14283F",
+  "tableAccent": "#12B8A6",
+  "good": "#2A9D8F",
+  "neutral": "#F4A261",
+  "bad": "#D1495B",
+  "maximum": "#12B8A6",
+  "center": "#F4A261",
+  "minimum": "#E7EDF3",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Segoe UI",
+      "fontSize": 28,
+      "color": "#14283F"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#14283F"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11,
+      "color": "#14283F"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#5C677D"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          {
+            "show": true,
+            "fontFace": "Segoe UI Semibold",
+            "fontSize": 12,
+            "fontColor": { "solid": { "color": "#14283F" } },
+            "alignment": "left"
+          }
+        ],
+        "background": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#FFFFFF" } },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#E1E7EE" } },
+            "radius": 8
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": true,
+            "foreground": { "solid": { "color": "#5C677D" } },
+            "background": { "solid": { "color": "#FFFFFF" } }
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#F2F5F9" } },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "cardVisual": {
+      "*": {
+        "title": [
+          {
+            "show": true,
+            "fontFace": "Segoe UI Semibold",
+            "fontSize": 11,
+            "fontColor": { "solid": { "color": "#14283F" } },
+            "alignment": "left"
+          }
+        ],
+        "dataLabels": [
+          {
+            "show": true,
+            "fontFace": "Segoe UI Semibold",
+            "fontSize": 24,
+            "color": { "solid": { "color": "#12B8A6" } }
+          }
+        ]
+      }
+    }
+  }
+}

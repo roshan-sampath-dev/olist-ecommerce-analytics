@@ -1,0 +1,234 @@
+// Olist E-commerce Analytics — reviewed DAX measure set
+// Assumptions: FactOrders is one row per order; FactSales is one row per order item.
+// FactOrders[OrderId] has a 1:* relationship to FactSales[OrderId].
+// DimDate filters FactOrders via purchase date. Use a separate role-playing date
+// dimension or USERELATIONSHIP for other date analyses.
+// Revenue definition: delivered product item price only; freight is reported separately.
+
+// ========== Order & Sales ==========
+Total Orders =
+DISTINCTCOUNT ( FactOrders[OrderId] )
+
+Delivered Orders =
+CALCULATE (
+    DISTINCTCOUNT ( FactOrders[OrderId] ),
+    FactOrders[OrderStatus] = "delivered"
+)
+
+Delivered Order Share =
+DIVIDE ( [Delivered Orders], [Total Orders] )
+
+Delivered Item Revenue =
+CALCULATE (
+    SUM ( FactSales[ItemPrice] ),
+    FactOrders[OrderStatus] = "delivered"
+)
+
+Total Revenue =
+[Delivered Item Revenue]
+
+Delivered Freight =
+CALCULATE (
+    SUM ( FactSales[FreightValue] ),
+    FactOrders[OrderStatus] = "delivered"
+)
+
+Freight-to-Revenue Ratio =
+DIVIDE ( [Delivered Freight], [Delivered Item Revenue] )
+
+Average Order Value =
+DIVIDE ( [Delivered Item Revenue], [Delivered Orders] )
+
+Average Items per Delivered Order =
+DIVIDE (
+    CALCULATE ( COUNTROWS ( FactSales ), FactOrders[OrderStatus] = "delivered" ),
+    [Delivered Orders]
+)
+
+Canceled Orders =
+CALCULATE (
+    DISTINCTCOUNT ( FactOrders[OrderId] ),
+    FactOrders[OrderStatus] = "canceled"
+)
+
+Canceled Order Share =
+DIVIDE ( [Canceled Orders], [Total Orders] )
+
+// ========== Customers ==========
+// Count customer IDs on the order fact. This avoids a filter-direction issue
+// when DimCustomer is a one-way dimension and order status is filtered in FactOrders.
+Delivered Unique Customers =
+CALCULATE (
+    DISTINCTCOUNT ( FactOrders[CustomerUniqueId] ),
+    FactOrders[OrderStatus] = "delivered"
+)
+
+Delivered Repeat Customers =
+VAR CustomerOrderCounts =
+    CALCULATETABLE (
+        SUMMARIZE (
+            FactOrders,
+            FactOrders[CustomerUniqueId],
+            "DeliveredOrderCount", DISTINCTCOUNT ( FactOrders[OrderId] )
+        ),
+        FactOrders[OrderStatus] = "delivered"
+    )
+RETURN
+    COUNTROWS ( FILTER ( CustomerOrderCounts, [DeliveredOrderCount] > 1 ) )
+
+Delivered Repeat Customer Rate =
+DIVIDE ( [Delivered Repeat Customers], [Delivered Unique Customers] )
+
+Delivered Orders per Customer =
+DIVIDE ( [Delivered Orders], [Delivered Unique Customers] )
+
+// ========== Delivery ==========
+// These measures exclude delivered records without the relevant date pair.
+Average Delivery Days =
+AVERAGEX (
+    FILTER (
+        FactOrders,
+        FactOrders[OrderStatus] = "delivered"
+            && NOT ISBLANK ( FactOrders[PurchaseDate] )
+            && NOT ISBLANK ( FactOrders[CustomerDeliveryDate] )
+    ),
+    DIVIDE (
+        DATEDIFF ( FactOrders[PurchaseDate], FactOrders[CustomerDeliveryDate], MINUTE ),
+        1440
+    )
+)
+
+Median Delivery Days =
+MEDIANX (
+    FILTER (
+        FactOrders,
+        FactOrders[OrderStatus] = "delivered"
+            && NOT ISBLANK ( FactOrders[PurchaseDate] )
+            && NOT ISBLANK ( FactOrders[CustomerDeliveryDate] )
+    ),
+    DIVIDE (
+        DATEDIFF ( FactOrders[PurchaseDate], FactOrders[CustomerDeliveryDate], MINUTE ),
+        1440
+    )
+)
+
+Late Delivered Orders =
+CALCULATE (
+    DISTINCTCOUNT ( FactOrders[OrderId] ),
+    FactOrders[OrderStatus] = "delivered",
+    NOT ISBLANK ( FactOrders[CustomerDeliveryDate] ),
+    NOT ISBLANK ( FactOrders[EstimatedDeliveryDate] ),
+    FactOrders[CustomerDeliveryDate] > FactOrders[EstimatedDeliveryDate]
+)
+
+Delivered Orders with Valid Estimate/Actual Dates =
+CALCULATE (
+    DISTINCTCOUNT ( FactOrders[OrderId] ),
+    FactOrders[OrderStatus] = "delivered",
+    NOT ISBLANK ( FactOrders[CustomerDeliveryDate] ),
+    NOT ISBLANK ( FactOrders[EstimatedDeliveryDate] )
+)
+
+Late Delivery Rate =
+DIVIDE (
+    [Late Delivered Orders],
+    [Delivered Orders with Valid Estimate/Actual Dates]
+)
+
+Average Delivery Variance Days =
+AVERAGEX (
+    FILTER (
+        FactOrders,
+        FactOrders[OrderStatus] = "delivered"
+            && NOT ISBLANK ( FactOrders[CustomerDeliveryDate] )
+            && NOT ISBLANK ( FactOrders[EstimatedDeliveryDate] )
+    ),
+    DIVIDE (
+        DATEDIFF (
+            FactOrders[EstimatedDeliveryDate],
+            FactOrders[CustomerDeliveryDate],
+            MINUTE
+        ),
+        1440
+    )
+)
+
+// ========== Reviews ==========
+// Review population is all review rows in the current filter context.
+// If the dashboard needs delivered-order-only reviews, add an explicit measure
+// and validate the review-to-order relationship/filter direction.
+Average Review Score =
+AVERAGE ( FactReviews[ReviewScore] )
+
+Review Count =
+COUNTROWS ( FactReviews )
+
+Five-Star Review Share =
+DIVIDE (
+    CALCULATE ( COUNTROWS ( FactReviews ), FactReviews[ReviewScore] = 5 ),
+    [Review Count]
+)
+
+// ========== RFM ==========
+// Rule-based descriptive segments; not a prediction model.
+// Use in a customer-grain table visual with DimCustomer[CustomerUniqueId].
+// Fixed dataset snapshot date = latest delivered purchase date; for a live
+// report, replace this with a documented TODAY()/refresh-date policy.
+RFM Snapshot Date =
+CALCULATE (
+    MAX ( FactOrders[PurchaseDate] ),
+    FactOrders[OrderStatus] = "delivered",
+    REMOVEFILTERS ( DimDate )
+)
+
+RFM Recency Days =
+VAR LastDeliveredPurchase =
+    CALCULATE (
+        MAX ( FactOrders[PurchaseDate] ),
+        FactOrders[OrderStatus] = "delivered"
+    )
+RETURN
+    IF (
+        ISBLANK ( LastDeliveredPurchase ),
+        BLANK (),
+        DATEDIFF ( LastDeliveredPurchase, [RFM Snapshot Date], DAY )
+    )
+
+RFM Frequency =
+CALCULATE (
+    DISTINCTCOUNT ( FactOrders[OrderId] ),
+    FactOrders[OrderStatus] = "delivered"
+)
+
+RFM Monetary =
+[Delivered Item Revenue]
+
+RFM Segment =
+VAR R = [RFM Recency Days]
+VAR F = [RFM Frequency]
+VAR M = [RFM Monetary]
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( R ), "No Activity",
+        R <= 90 && F >= 3 && M >= 500, "Champions",
+        R <= 180 && F >= 2, "Potential Loyalists",
+        R <= 90 && F = 1, "New / Recent Customers",
+        R > 365 && F >= 2, "At-Risk Repeat Customers",
+        R > 365, "Win-Back Candidates",
+        "Develop"
+    )
+
+// ========== Date Analysis ==========
+// Month-on-month calculations require a contiguous DimDate[Date] marked as Date table.
+Revenue Previous Month =
+CALCULATE (
+    [Delivered Item Revenue],
+    DATEADD ( DimDate[Date], -1, MONTH )
+)
+
+Revenue Month-on-Month % =
+DIVIDE (
+    [Delivered Item Revenue] - [Revenue Previous Month],
+    [Revenue Previous Month]
+)

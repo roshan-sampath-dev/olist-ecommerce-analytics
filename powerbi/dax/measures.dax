@@ -1,0 +1,201 @@
+// Core sales measures
+Total Revenue =
+CALCULATE (
+    SUM ( FactSales[ItemPrice] ),
+    FactOrders[OrderStatus] = "delivered"
+)
+
+Total Orders =
+DISTINCTCOUNT ( FactOrders[OrderId] )
+
+Delivered Orders =
+CALCULATE (
+    DISTINCTCOUNT ( FactOrders[OrderId] ),
+    FactOrders[OrderStatus] = "delivered"
+)
+
+Delivered Order Share =
+DIVIDE ( [Delivered Orders], [Total Orders] )
+
+Average Order Value =
+DIVIDE ( [Total Revenue], [Delivered Orders] )
+
+Total Freight =
+CALCULATE (
+    SUM ( FactSales[FreightValue] ),
+    FactOrders[OrderStatus] = "delivered"
+)
+
+Freight-to-Revenue Ratio =
+DIVIDE ( [Total Freight], [Total Revenue] )
+
+Monthly Revenue =
+[Total Revenue]
+
+// Customer measures
+Unique Customers =
+CALCULATE (
+    DISTINCTCOUNT ( DimCustomer[CustomerUniqueId] ),
+    FactOrders[OrderStatus] = "delivered"
+)
+
+Repeat Customer Count =
+VAR CustomerOrderCounts =
+    FILTER (
+        VALUES ( DimCustomer[CustomerUniqueId] ),
+        CALCULATE (
+            DISTINCTCOUNT ( FactOrders[OrderId] ),
+            FactOrders[OrderStatus] = "delivered"
+        ) > 1
+    )
+RETURN
+    COUNTROWS ( CustomerOrderCounts )
+
+Repeat Customer Rate =
+DIVIDE ( [Repeat Customer Count], [Unique Customers] )
+
+Orders per Customer =
+DIVIDE ( [Delivered Orders], [Unique Customers] )
+
+Customer Revenue =
+CALCULATE (
+    [Total Revenue],
+    VALUES ( DimCustomer[CustomerUniqueId] )
+)
+
+Customer Revenue Share =
+DIVIDE (
+    [Customer Revenue],
+    CALCULATE (
+        [Total Revenue],
+        REMOVEFILTERS ( DimCustomer )
+    )
+)
+
+// Delivery measures
+Average Delivery Time =
+VAR ValidOrders =
+    FILTER (
+        FactOrders,
+        FactOrders[OrderStatus] = "delivered"
+            && NOT ISBLANK ( FactOrders[PurchaseDate] )
+            && NOT ISBLANK ( FactOrders[CustomerDeliveryDate] )
+    )
+VAR DeliveryDays =
+    ADDCOLUMNS (
+        ValidOrders,
+        "@Days",
+            DATEDIFF (
+                FactOrders[PurchaseDate],
+                FactOrders[CustomerDeliveryDate],
+                DAY
+            )
+    )
+RETURN
+    AVERAGEX ( DeliveryDays, [@Days] )
+
+Delivery Variance Days =
+AVERAGEX (
+    FILTER (
+        FactOrders,
+        FactOrders[OrderStatus] = "delivered"
+            && NOT ISBLANK ( FactOrders[CustomerDeliveryDate] )
+            && NOT ISBLANK ( FactOrders[EstimatedDeliveryDate] )
+    ),
+    DATEDIFF (
+        FactOrders[EstimatedDeliveryDate],
+        FactOrders[CustomerDeliveryDate],
+        DAY
+    )
+)
+
+Late Orders =
+CALCULATE (
+    DISTINCTCOUNT ( FactOrders[OrderId] ),
+    FactOrders[OrderStatus] = "delivered",
+    NOT ISBLANK ( FactOrders[CustomerDeliveryDate] ),
+    NOT ISBLANK ( FactOrders[EstimatedDeliveryDate] ),
+    FactOrders[CustomerDeliveryDate] > FactOrders[EstimatedDeliveryDate]
+)
+
+Late Delivery Rate =
+DIVIDE (
+    [Late Orders],
+    CALCULATE (
+        DISTINCTCOUNT ( FactOrders[OrderId] ),
+        FactOrders[OrderStatus] = "delivered",
+        NOT ISBLANK ( FactOrders[CustomerDeliveryDate] ),
+        NOT ISBLANK ( FactOrders[EstimatedDeliveryDate] )
+    )
+)
+
+Average Review Score =
+AVERAGE ( FactReviews[ReviewScore] )
+
+// RFM measures
+RFM Analysis Date =
+CALCULATE (
+    MAX ( FactOrders[PurchaseDate] ),
+    FactOrders[OrderStatus] = "delivered",
+    REMOVEFILTERS ( DimDate )
+)
+
+RFM Recency =
+VAR LatestPurchase =
+    CALCULATE (
+        MAX ( FactOrders[PurchaseDate] ),
+        FactOrders[OrderStatus] = "delivered"
+    )
+RETURN
+    IF (
+        ISBLANK ( LatestPurchase ),
+        BLANK (),
+        DATEDIFF ( LatestPurchase, [RFM Analysis Date], DAY )
+    )
+
+RFM Frequency =
+CALCULATE (
+    DISTINCTCOUNT ( FactOrders[OrderId] ),
+    FactOrders[OrderStatus] = "delivered"
+)
+
+RFM Monetary =
+CALCULATE (
+    [Total Revenue],
+    FactOrders[OrderStatus] = "delivered"
+)
+
+RFM Segment =
+VAR RecencyDays = [RFM Recency]
+VAR Frequency = [RFM Frequency]
+VAR Monetary = [RFM Monetary]
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( RecencyDays ), "No Activity",
+        RecencyDays <= 90 && Frequency >= 3 && Monetary >= 500, "Champions",
+        RecencyDays <= 180 && Frequency >= 2, "Potential Loyalists",
+        RecencyDays <= 90 && Frequency = 1, "New / Recent Customers",
+        RecencyDays > 365 && Frequency >= 2, "At-Risk Repeat Customers",
+        RecencyDays > 365, "Win-Back Candidates",
+        "Develop"
+    )
+
+// Time helpers
+Month Revenue =
+CALCULATE (
+    [Total Revenue],
+    VALUES ( DimDate[YearMonthSort] )
+)
+
+Revenue Previous Month =
+CALCULATE (
+    [Total Revenue],
+    DATEADD ( DimDate[Date], -1, MONTH )
+)
+
+Revenue Month-on-Month % =
+DIVIDE (
+    [Total Revenue] - [Revenue Previous Month],
+    [Revenue Previous Month]
+)

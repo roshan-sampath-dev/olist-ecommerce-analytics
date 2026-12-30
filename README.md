@@ -160,10 +160,24 @@ The notebook uses paths relative to the `notebooks/` directory. Keeping the note
 - [x] Product-category analysis
 - [x] Customer frequency analysis
 - [x] RFM customer segmentation
-- [ ] SQL database design and business queries
+- [x] SQL database design and business queries
 - [ ] Reusable Python pipeline
-- [ ] Power BI dashboard
+- [ ] Rebuilt and validated 4-page Power BI dashboard
 - [ ] Cohort, profit, refund, and retention analysis
+
+## Power BI Improvement Assets
+
+The existing PBIX remains available at `powerbi/dashboard/olist_ecommerce_dashboard.pbix`. The repository now includes a documented, implementation-ready improvement specification:
+
+- [Dashboard improvement plan](powerbi/docs/dashboard_improvement_plan.md)
+- [Recommended data model](powerbi/docs/data_model.md)
+- [KPI dictionary](powerbi/docs/kpi_dictionary.md)
+- [DAX measures](powerbi/dax/measures.dax)
+- [Professional theme](powerbi/theme/olist_theme.json)
+- [Dashboard build guide](powerbi/docs/dashboard_build_guide.md)
+- [CSV validation results](powerbi/docs/validation_results.md)
+
+These assets define the recommended model and four-page report, but they do not modify the PBIX. The PBIX must be rebuilt or edited and saved through Power BI Desktop using the documented workflow.
 
 ## Author
 
