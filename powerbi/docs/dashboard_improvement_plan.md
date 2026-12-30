@@ -2,11 +2,11 @@
 
 ## 1. Executive findings
 
-- The repository contains one existing PBIX: `powerbi/dashboard/olist_ecommerce_dashboard.pbix`.
+- The repository contains the current report at `powerbi/dashboard/olist_ecommerce_dashboard-v2.pbix` and an older baseline snapshot (kept locally, not part of the recommended lean repo).
 - The current report definition contains only one page (`Page 1`) and six visuals: four card visuals, one shape, and one textbox.
 - The card visuals reference `raw category_translation` as the entity. This does not demonstrate that the existing model is a safe star schema and should not be preserved as an architectural assumption.
 - The repository already contains all nine source CSVs, cleaning logic in the notebook, PostgreSQL DDL, validation queries, and business-analysis SQL.
-- The PBIX is not changed in this implementation. The supported workflow is to open it in Power BI Desktop and apply the model, DAX, theme, and page specifications below.
+- The improvement plan is a proposed design specification. Confirm the report pages and model in Power BI Desktop before describing the dashboard as fully implemented.
 
 ## 2. Recommended analytical scope
 

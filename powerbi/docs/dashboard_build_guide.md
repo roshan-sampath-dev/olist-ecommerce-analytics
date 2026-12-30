@@ -6,7 +6,7 @@ Before changes, save a copy:
 
 `olist_ecommerce_dashboard_before_improvement.pbix`
 
-Open `olist_ecommerce_dashboard.pbix` in Power BI Desktop and preserve it as a separate improved version after the model rebuild. Do not claim that the repository PBIX has changed until this workflow is complete and the file is saved.
+Open `olist_ecommerce_dashboard-v2.pbix` in Power BI Desktop and preserve it as a separate improved version after the model rebuild. Do not claim that the repository PBIX has changed until this workflow is complete and the file is saved.
 
 ## 2. Prepare data
 
@@ -58,7 +58,7 @@ In Power BI Desktop:
 
 Create a measures table named `_Measures`.
 
-Paste the measures from [measures.dax](../dax/measures.dax). Add format strings separately in the Measure tools pane:
+Paste the measures from [reviewed_measures.dax](../dax/reviewed_measures.dax). Add format strings separately in the Measure tools pane:
 
 - Currency: BRL or R$, depending on report locale
 - Percent: `0.0%`

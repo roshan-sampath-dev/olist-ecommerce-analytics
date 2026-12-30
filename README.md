@@ -46,12 +46,10 @@ See [data/README.md](data/README.md) for file-level details and reproducibility 
 
 ## Tools and Technologies
 
-- Python and Jupyter Notebook
-- Pandas and NumPy
-- Matplotlib and Seaborn
-- Git and GitHub
-- SQL and PostgreSQL for planned database analysis
-- Power BI for planned dashboard reporting
+- Python, Jupyter Notebook, Pandas, NumPy, Matplotlib, and Seaborn
+- PostgreSQL 18 and SQL for schema design, data validation, and business analysis
+- Power BI Desktop for dashboard reporting and DAX measures
+- Git and GitHub for version control and portfolio publication
 
 ## Project Structure
 
@@ -63,16 +61,14 @@ olist-ecommerce-analytics/
 │   └── README.md                    # Dataset and data-quality documentation
 ├── notebooks/
 │   └── 01_data_exploration.ipynb   # Main end-to-end analysis
-├── sql/                             # SQL analysis area
-├── src/                             # Reusable Python code area
-├── powerbi/                         # Power BI deliverables area
-├── reports/                         # Reports and exports area
+├── sql/                             # PostgreSQL schema, validation, and analysis scripts
+├── powerbi/                         # PBIX report, DAX, model docs, theme, and build guide
 ├── README.md
 ├── requirements.txt
 └── .gitignore
 ```
 
-The SQL, source-code, Power BI, and reports directories are reserved for future deliverables and do not yet contain completed project assets.
+SQL and Power BI deliverables are included. A reusable Python package and exported report files are future improvements. Dataset CSVs are retained in the repository for now; see `data/README.md` for their source and usage.
 
 ## Key Notebook Findings
 
@@ -160,19 +156,20 @@ The notebook uses paths relative to the `notebooks/` directory. Keeping the note
 - [x] Product-category analysis
 - [x] Customer frequency analysis
 - [x] RFM customer segmentation
-- [x] SQL database design and business queries
+- [x] SQL database schema, validation, and business queries
+- [x] Power BI dashboard PBIX and supporting DAX/model documentation
 - [ ] Reusable Python pipeline
-- [ ] Rebuilt and validated 4-page Power BI dashboard
+- [ ] Complete and validate the proposed 4-page Power BI dashboard
 - [ ] Cohort, profit, refund, and retention analysis
 
 ## Power BI Improvement Assets
 
-The existing PBIX remains available at `powerbi/dashboard/olist_ecommerce_dashboard.pbix`. The repository now includes a documented, implementation-ready improvement specification:
+The current PBIX is `powerbi/dashboard/olist_ecommerce_dashboard-v2.pbix`. Supporting documentation and reviewed DAX are included. The improvement plan describes further work; it does not claim the four-page design is already implemented.
 
 - [Dashboard improvement plan](powerbi/docs/dashboard_improvement_plan.md)
 - [Recommended data model](powerbi/docs/data_model.md)
 - [KPI dictionary](powerbi/docs/kpi_dictionary.md)
-- [DAX measures](powerbi/dax/measures.dax)
+- [Reviewed DAX measures](powerbi/dax/reviewed_measures.dax)
 - [Professional theme](powerbi/theme/olist_theme.json)
 - [Dashboard build guide](powerbi/docs/dashboard_build_guide.md)
 - [CSV validation results](powerbi/docs/validation_results.md)

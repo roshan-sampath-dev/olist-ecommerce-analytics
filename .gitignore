@@ -39,3 +39,6 @@ service-account*.json
 Thumbs.db
 *.tmp
 *.temp
+# Dataset CSVs can be downloaded from the source; keep local copies out of Git if desired
+# data/raw/*.csv
+# data/processed/*.csv

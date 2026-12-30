@@ -11,7 +11,7 @@ This folder contains a PostgreSQL 18 schema definition, read-only validation que
 
 The nine CSVs have already been imported in the project database. These scripts document the desired source schema and are intended for controlled setup of a new schema. They have **not** been executed against the live database. `CREATE TABLE IF NOT EXISTS` does not alter an existing table to match a changed definition. Before applying DDL to an existing import, compare the live definitions with `schema/02_create_tables.sql`; do not recreate or overwrite imported tables.
 
-The canonical table definitions are in `schema/02_create_tables.sql`. The redundant empty legacy `schema/01_create_tables.sql` file was removed to avoid an ambiguous execution order.
+The canonical table definitions are in `schema/02_create_tables.sql`. `schema/01_create_tables.sql` is a legacy placeholder and should not be run; use the canonical file listed below.
 
 ## Script execution order
 
@@ -118,7 +118,7 @@ sql/
 
 The original database was created/imported using earlier table definitions (for example, ZIP prefixes may be integer columns). The current schema DDL uses text ZIP prefixes to preserve leading zeroes. **Do not run `02_create_tables.sql` expecting it to alter existing tables.** `CREATE TABLE IF NOT EXISTS` only creates missing tables; it does not change columns or data types.
 
-Use `validation/02_live_schema_audit.sql` to inspect actual columns and constraints in the connected database. Any type normalization should be planned as a separate migration with backups and explicit casts; these files do not automatically migrate or rewrite the imported source tables.
+Use `validation/02_live_schema_audit.sql` to inspect actual columns and constraints in the connected database. It is read-only and does not add constraints or alter data. Any type normalization should be planned as a separate migration with backups and explicit casts; these files do not automatically migrate or rewrite the imported source tables.
 
 ## KPI naming correction
 
