@@ -11,7 +11,7 @@ This folder contains a PostgreSQL 18 schema definition, read-only validation que
 
 The nine CSVs have already been imported in the project database. These scripts document the desired source schema and are intended for controlled setup of a new schema. They have **not** been executed against the live database. `CREATE TABLE IF NOT EXISTS` does not alter an existing table to match a changed definition. Before applying DDL to an existing import, compare the live definitions with `schema/02_create_tables.sql`; do not recreate or overwrite imported tables.
 
-The canonical table definitions are in `schema/02_create_tables.sql`. `schema/01_create_tables.sql` is a legacy placeholder and should not be run; use the canonical file listed below.
+The schema setup script is `schema/01_create_schema.sql`. The canonical table definitions are in `schema/02_create_tables.sql`.
 
 ## Script execution order
 

@@ -61,6 +61,9 @@ olist-ecommerce-analytics/
 │   └── README.md                    # Dataset and data-quality documentation
 ├── notebooks/
 │   └── 01_data_exploration.ipynb   # Main end-to-end analysis
+├── src/                             # Reusable loading, cleaning, and KPI utilities
+├── tests/                           # Automated data and KPI validation
+├── docs/                            # Audit and testing reports
 ├── sql/                             # PostgreSQL schema, validation, and analysis scripts
 ├── powerbi/                         # PBIX report, DAX, model docs, theme, and build guide
 ├── README.md
@@ -76,9 +79,9 @@ All figures below are from the existing notebook outputs and use the notebook's 
 
 - The order dataset contains 99,441 records; 96,478 are delivered and 625 are canceled.
 - The calculated delivery rate is 97.02%, and the cancellation rate is 0.63%.
-- Item revenue totals R$ 13,591,643.70.
-- Total freight value totals R$ 2,251,909.54.
-- Average item-based order value is R$ 137.75.
+- All-order item revenue totals R$ 13,591,643.70; delivered-order item revenue totals R$ 13,221,498.11.
+- All-order freight totals R$ 2,251,909.54; delivered-order freight totals R$ 2,198,275.64.
+- The average item-based order value is R$ 137.75 across order-item rows; the delivered-order-only AOV is R$ 137.04.
 - Credit card is the most frequent recorded payment type.
 - 2017-11 is the highest-revenue month in the displayed monthly item-revenue table at R$ 1,010,271.37.
 - `beleza_saude`, `relogios_presentes`, and `cama_mesa_banho` lead the displayed top-ten delivered-order category ranking.
