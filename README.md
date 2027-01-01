@@ -9,19 +9,19 @@ An end-to-end Data Analyst portfolio project exploring the Brazilian E-Commerce 
 The Power BI report contains five completed analytical pages. Open an image to view the dashboard at full size.
 
 ### 1. Executive Overview
-![Executive Overview](00_FINAL_DASHBOARDS/01_Executive_Overview.webp)
+![Executive Overview](00_FINAL_DASHBOARDS/01_Executive_Overview.PNG)
 
 ### 2. Sales & Product Analysis
-![Sales & Product Analysis](00_FINAL_DASHBOARDS/02_Sales_Product_Analysis.webp)
+![Sales & Product Analysis](00_FINAL_DASHBOARDS/02_Sales_Product_Analysis.PNG)
 
 ### 3. Customer Analytics
-![Customer Analytics](00_FINAL_DASHBOARDS/03_Customer_Analytics.webp)
+![Customer Analytics](00_FINAL_DASHBOARDS/03_Customer_Analytics.PNG)
 
 ### 4. Order & Delivery Performance
-![Order & Delivery Performance](00_FINAL_DASHBOARDS/04_Order_Delivery_Performance.webp)
+![Order & Delivery Performance](00_FINAL_DASHBOARDS/04_Order_Delivery_Performance.PNG)
 
 ### 5. Payment & Revenue Analysis
-![Payment & Revenue Analysis](00_FINAL_DASHBOARDS/05_Payment_Revenue_Analysis.webp)
+![Payment & Revenue Analysis](00_FINAL_DASHBOARDS/05_Payment_Revenue_Analysis.PNG)
 
 ## Project Overview
 
@@ -76,11 +76,11 @@ See [data/README.md](data/README.md) for file-level details and reproducibility 
 ```text
 olist-ecommerce-analytics/
 ├── 00_FINAL_DASHBOARDS/              # Five final Power BI dashboard screenshots
-│   ├── 01_Executive_Overview.webp
-│   ├── 02_Sales_Product_Analysis.webp
-│   ├── 03_Customer_Analytics.webp
-│   ├── 04_Order_Delivery_Performance.webp
-│   └── 05_Payment_Revenue_Analysis.webp
+│   ├── 01_Executive_Overview.PNG
+│   ├── 02_Sales_Product_Analysis.PNG
+│   ├── 03_Customer_Analytics.PNG
+│   ├── 04_Order_Delivery_Performance.PNG
+│   └── 05_Payment_Revenue_Analysis.PNG
 ├── data/
 │   ├── raw/                          # Original Olist CSV source files
 │   ├── processed/                    # Cleaned analytical dataset
