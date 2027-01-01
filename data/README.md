@@ -12,7 +12,7 @@ The dataset contains information about approximately 100,000 marketplace orders 
 
 ### Raw data
 
-`data/raw/` contains the original Olist CSV exports. These files should be preserved as source inputs and should not be overwritten during analysis.
+`data/raw/` is a local-only folder for the original Olist CSV exports. The raw CSV files are intentionally not tracked or distributed in this GitHub repository. Download the source dataset from the Kaggle link above, extract the CSV files into `data/raw/`, and preserve them as source inputs; do not overwrite them during analysis. The repository's `.gitignore` excludes this folder.
 
 ### Processed data
 
