@@ -67,7 +67,7 @@ See [data/README.md](data/README.md) for file-level details and reproducibility 
 ## Tools and Technologies
 
 - **Python:** Pandas, NumPy, Matplotlib, Seaborn, and Jupyter Notebook
-- **SQL and PostgreSQL 18:** Schema design, data validation, and business analysis
+- **SQL and PostgreSQL 18:** Schema design, validation scripts, and business analysis; live database execution is pending authentication.
 - **Power BI Desktop:** Data modeling, DAX measures, and interactive dashboards
 - **Git and GitHub:** Version control and portfolio publication
 
@@ -199,6 +199,7 @@ The source dataset is published by Olist through Kaggle. The source dataset page
 - Item revenue excludes freight, taxes, discounts, refunds, profit, and accounting adjustments.
 - RFM segmentation is descriptive and rule-based, not a validated predictive model.
 - No external campaign, cost, margin, or current-market data is included.
+- PostgreSQL schema and analysis scripts are committed, but live execution has not been completed. Treat SQL outputs as unverified until the workflow is run against an authenticated database; see [the SQL documentation](sql/README.md).
 
 ## Project Roadmap
 
@@ -209,7 +210,8 @@ The source dataset is published by Olist through Kaggle. The source dataset page
 - [x] Product-category analysis
 - [x] Customer frequency analysis
 - [x] RFM customer segmentation
-- [x] SQL database schema, validation, and business queries
+- [x] SQL schema, validation scripts, and business queries prepared
+- [ ] Live PostgreSQL execution and result verification
 - [x] Five-page Power BI report and dashboard screenshots
 - [x] Power BI DAX measures and supporting documentation
 - [ ] Reusable Python pipeline
