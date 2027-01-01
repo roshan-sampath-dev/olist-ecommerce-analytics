@@ -23,8 +23,7 @@ def clean_orders(raw_dir: Path | None = None) -> pd.DataFrame:
         (orders["order_status"] == "delivered")
         & orders["order_delivered_customer_date"].isna()
     )
-    orders["carrier_date_missing_flag"] = (
-        (orders["order_status"] == "delivered")
-        & orders["order_delivered_carrier_date"].isna()
-    )
+    orders["carrier_date_missing_flag"] = orders[
+        "order_delivered_carrier_date"
+    ].isna()
     return orders

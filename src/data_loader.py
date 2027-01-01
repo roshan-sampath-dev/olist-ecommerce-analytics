@@ -23,7 +23,10 @@ def repository_root(start: Path | None = None) -> Path:
         candidate = candidate.parent
 
     for directory in (candidate, *candidate.parents):
-        if (directory / "data" / "raw").is_dir():
+        if (
+            (directory / "README.md").is_file()
+            and (directory / "src" / "__init__.py").is_file()
+        ):
             return directory
     raise FileNotFoundError("Could not locate the repository root.")
 
