@@ -62,7 +62,7 @@ The raw data includes:
 | Geolocation | Postal-prefix location coordinates |
 | Category translation | Portuguese-to-English category names |
 
-See [data/README.md](data/README.md) for file-level details and reproducibility instructions.
+See [data/README.md](data/README.md) for file-level details and reproducibility instructions. Raw source CSVs are deliberately excluded from this repository; only the documented processed output is tracked.
 
 ## Tools and Technologies
 
@@ -82,8 +82,8 @@ olist-ecommerce-analytics/
 │   ├── 04_Order_Delivery_Performance.PNG
 │   └── 05_Payment_Revenue_Analysis.PNG
 ├── data/
-│   ├── raw/                          # Original Olist CSV source files
-│   ├── processed/                    # Cleaned analytical dataset
+│   ├── raw/                          # Local-only source CSVs (not tracked by Git)
+│   ├── processed/                    # Tracked cleaned analytical dataset
 │   └── README.md                     # Dataset and data-quality documentation
 ├── notebooks/
 │   └── 01_data_exploration.ipynb     # Main end-to-end analysis
@@ -183,7 +183,11 @@ python -m ipykernel install --user --name olist-ecommerce --display-name "Olist 
 
 Open [notebooks/01_data_exploration.ipynb](notebooks/01_data_exploration.ipynb) in Jupyter Lab or VS Code, select the `Olist E-Commerce` kernel, and run all cells from a fresh kernel.
 
-The notebook uses paths relative to the `notebooks/` directory. Keep the notebook in this location and the data in `data/raw/` and `data/processed/` to preserve the expected paths.
+The repository intentionally excludes the original Olist source CSVs from GitHub. Download the dataset from the [Olist Kaggle page](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), extract the CSV files into the local `data/raw/` directory, and keep the tracked processed file(s) in `data/processed/`. The `data/raw/` directory is ignored by Git, so your local source files will not be uploaded. The notebook uses paths relative to the `notebooks/` directory; keep the notebook in its current location and preserve the `data/raw/` and `data/processed/` folder structure.
+
+## Dataset attribution and handling
+
+The source dataset is published by Olist through Kaggle. The source dataset page identifies a **CC BY-NC-SA 4.0** license; review its terms before redistributing source or derivative data. Raw source CSVs are not committed to this repository. The tracked processed dataset is derived from the source and should be handled with the applicable attribution and share-alike requirements in mind. This repository is a non-commercial learning and portfolio project.
 
 ## Data Quality and Limitations
 
