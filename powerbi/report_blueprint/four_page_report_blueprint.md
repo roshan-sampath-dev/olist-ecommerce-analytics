@@ -1,10 +1,10 @@
 # Power BI Report Blueprint — Olist E-commerce Analytics
 
-This blueprint specifies a complete four-page report layout. It is a build-ready design spec, not a generated/validated PBIX or PBIP report definition.
+This blueprint documents the five-page Olist Power BI report structure. It is a design and validation reference; the published PBIX is the interactive report artifact.
 
 ## Global settings
 - Canvas: 16:9, 1280 × 720 or default widescreen
-- Theme: `../theme/olist_clean_theme.json`
+- Theme: `../theme/olist_theme.json`
 - Background: very light neutral; cards white with subtle borders
 - Typography: Segoe UI
 - Slicers: Date (purchase date), Order Status, State; sync date/status across pages
@@ -49,7 +49,7 @@ Visuals:
 - RFM detail table: customer unique ID, recency, frequency, monetary, segment
 Caution: customer acquisition cohort requires first purchase date per customer; don’t label order counts as new customers.
 
-## Page 4 — Delivery & Operations
+## Page 4 — Order & Delivery Performance
 Purpose: monitor delivery duration, late shipment and review experience.
 Visuals:
 - Average and median delivery days cards
@@ -59,6 +59,22 @@ Visuals:
 - Actual vs estimated delivery variance by month
 - Review score distribution and average score
 - Scatter: delivery days vs review score (use aggregated or order-level rows; disclose limitations)
+
+## Page 5 — Payment & Revenue Analysis
+Purpose: understand payment mix, payment value, installment behavior, and monthly payment patterns.
+
+Visuals:
+- KPI cards: Total Payment Value, Payment Transactions, Average Payment Value, Average Installments
+- Donut: payment transaction count by payment type
+- Bar: payment value by payment type
+- Line: monthly payment value trend
+- Column: payment transaction count by installment count
+- Bar: average payment value by payment type
+
+Validation:
+- Payment value is not automatically equivalent to item revenue; document the measure population and definition.
+- Payment rows can be multiple per order. Avoid joining payments directly to order-item rows without controlling duplication.
+- Check zero, blank, and unusually high installment values before interpreting the distribution.
 
 ## Recommended interactions
 - Sync purchase-date, status and state slicers where relevant
