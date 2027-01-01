@@ -1,19 +1,38 @@
 # Olist Brazilian E-Commerce Analytics
 
-An end-to-end Data Analyst portfolio project examining the Brazilian E-Commerce Public Dataset by Olist. The notebook explores order fulfillment, sales, freight, monthly performance, product categories, customer purchase behavior, and customer retention segments.
+An end-to-end Data Analyst portfolio project exploring the Brazilian E-Commerce Public Dataset by Olist. The project combines Python, SQL, PostgreSQL, and Power BI to investigate sales performance, products, customers, order fulfillment, delivery, and payment behavior.
 
 **Repository:** https://github.com/roshan-sampath-dev/olist-ecommerce-analytics
 
-## Business Problem
+## Final Power BI Dashboard Gallery
 
-An e-commerce marketplace needs a clear view of historical commercial performance and customer behavior to support product, sales, and retention decisions. This project answers:
+The Power BI report contains five completed analytical pages. Open an image to view the dashboard at full size.
 
-- What share of orders is delivered, canceled, or unavailable?
-- How do item revenue and freight charges compare?
-- How has monthly revenue and delivered-order volume changed?
-- Which product categories contribute the most delivered-order revenue?
-- How concentrated is customer purchase frequency and revenue?
-- Which customer groups should be prioritized for retention or win-back activity?
+### 1. Executive Overview
+![Executive Overview](00_FINAL_DASHBOARDS/01_Executive_Overview.webp)
+
+### 2. Sales & Product Analysis
+![Sales & Product Analysis](00_FINAL_DASHBOARDS/02_Sales_Product_Analysis.webp)
+
+### 3. Customer Analytics
+![Customer Analytics](00_FINAL_DASHBOARDS/03_Customer_Analytics.webp)
+
+### 4. Order & Delivery Performance
+![Order & Delivery Performance](00_FINAL_DASHBOARDS/04_Order_Delivery_Performance.webp)
+
+### 5. Payment & Revenue Analysis
+![Payment & Revenue Analysis](00_FINAL_DASHBOARDS/05_Payment_Revenue_Analysis.webp)
+
+## Project Overview
+
+An e-commerce marketplace needs a clear view of historical commercial performance and customer behavior to support product, sales, delivery, and retention decisions. This project addresses questions such as:
+
+- How much revenue and how many orders were generated?
+- Which product categories contribute the most item revenue?
+- How do customer purchase frequency and repeat purchasing vary?
+- What proportion of orders are delivered, canceled, or unavailable?
+- How long do deliveries take, and what share arrive on time?
+- Which payment methods and installment patterns are most common?
 
 ## Analytical Objectives
 
@@ -21,8 +40,9 @@ An e-commerce marketplace needs a clear view of historical commercial performanc
 - Distinguish item revenue, freight value, payment value, average order value, and order counts.
 - Evaluate monthly and category-level performance.
 - Identify one-time and repeat customers using `customer_unique_id`.
-- Create RFM customer segments from delivered orders.
-- Document data-quality limitations and reproducible KPI definitions.
+- Analyze customer revenue and purchase frequency.
+- Examine delivery performance and payment behavior.
+- Document data-quality limitations and KPI definitions.
 
 ## Dataset
 
@@ -35,7 +55,7 @@ The raw data includes:
 | Orders | Order status and purchase/delivery timestamps |
 | Customers | Unique customer identity and location |
 | Order items | Item price, freight, product, and seller |
-| Payments | Payment type and transaction value |
+| Payments | Payment type, installment count, and transaction value |
 | Reviews | Review scores and optional comments |
 | Products | Product attributes and Portuguese category names |
 | Sellers | Seller identity and location |
@@ -46,54 +66,81 @@ See [data/README.md](data/README.md) for file-level details and reproducibility 
 
 ## Tools and Technologies
 
-- Python, Jupyter Notebook, Pandas, NumPy, Matplotlib, and Seaborn
-- PostgreSQL 18 and SQL for schema design, data validation, and business analysis
-- Power BI Desktop for dashboard reporting and DAX measures
-- Git and GitHub for version control and portfolio publication
+- **Python:** Pandas, NumPy, Matplotlib, Seaborn, and Jupyter Notebook
+- **SQL and PostgreSQL 18:** Schema design, data validation, and business analysis
+- **Power BI Desktop:** Data modeling, DAX measures, and interactive dashboards
+- **Git and GitHub:** Version control and portfolio publication
 
 ## Project Structure
 
 ```text
 olist-ecommerce-analytics/
+├── 00_FINAL_DASHBOARDS/              # Five final Power BI dashboard screenshots
+│   ├── 01_Executive_Overview.webp
+│   ├── 02_Sales_Product_Analysis.webp
+│   ├── 03_Customer_Analytics.webp
+│   ├── 04_Order_Delivery_Performance.webp
+│   └── 05_Payment_Revenue_Analysis.webp
 ├── data/
-│   ├── raw/                         # Original Olist CSV source files
-│   ├── processed/                   # Cleaned analytical orders dataset
-│   └── README.md                    # Dataset and data-quality documentation
+│   ├── raw/                          # Original Olist CSV source files
+│   ├── processed/                    # Cleaned analytical dataset
+│   └── README.md                     # Dataset and data-quality documentation
 ├── notebooks/
-│   └── 01_data_exploration.ipynb   # Main end-to-end analysis
-├── src/                             # Reusable loading, cleaning, and KPI utilities
-├── tests/                           # Automated data and KPI validation
-├── docs/                            # Audit and testing reports
-├── sql/                             # PostgreSQL schema, validation, and analysis scripts
-├── powerbi/                         # PBIX report, DAX, model docs, theme, and build guide
+│   └── 01_data_exploration.ipynb     # Main end-to-end analysis
+├── src/                              # Reusable loading, cleaning, and KPI utilities
+├── tests/                            # Automated data and KPI validation
+├── docs/                             # Audit and testing reports
+├── sql/                              # PostgreSQL schema, validation, and analysis scripts
+├── powerbi/
+│   ├── dashboard/                    # Power BI report files
+│   ├── dax/                          # Reviewed DAX measures
+│   ├── docs/                         # Model, KPI, validation, and build documentation
+│   └── theme/                        # Power BI theme
 ├── README.md
 ├── requirements.txt
 └── .gitignore
 ```
 
-SQL and Power BI deliverables are included. A reusable Python package and exported report files are future improvements. Dataset CSVs are retained in the repository for now; see `data/README.md` for their source and usage.
+## Key Analytical Findings
 
-## Key Notebook Findings
-
-All figures below are from the existing notebook outputs and use the notebook's stated definitions.
+The following notebook findings use the notebook's stated definitions:
 
 - The order dataset contains 99,441 records; 96,478 are delivered and 625 are canceled.
 - The calculated delivery rate is 97.02%, and the cancellation rate is 0.63%.
-- All-order item revenue totals R$ 13,591,643.70; delivered-order item revenue totals R$ 13,221,498.11.
-- All-order freight totals R$ 2,251,909.54; delivered-order freight totals R$ 2,198,275.64.
-- The average item-based order value is R$ 137.75 across order-item rows; the delivered-order-only AOV is R$ 137.04.
+- All-order item revenue totals **R$13,591,643.70**; delivered-order item revenue totals **R$13,221,498.11**.
+- All-order freight totals **R$2,251,909.54**; delivered-order freight totals **R$2,198,275.64**.
+- The notebook's average item-based order value is R$137.75 across order-item rows; delivered-order-only AOV is R$137.04.
 - Credit card is the most frequent recorded payment type.
-- 2017-11 is the highest-revenue month in the displayed monthly item-revenue table at R$ 1,010,271.37.
+- November 2017 is the highest-revenue month in the notebook's displayed monthly item-revenue table, at R$1,010,271.37.
 - `beleza_saude`, `relogios_presentes`, and `cama_mesa_banho` lead the displayed top-ten delivered-order category ranking.
 - All-order customer-frequency analysis identifies 93,099 one-time customers and 2,997 repeat customers; the repeat-purchase rate is 3.12%.
-- In delivered-order RFM analysis, one-time customers represent 96.9997% and repeat customers 3.0003% of unique customers.
-- Recent High Spenders and Previously High Value contribute approximately 78.02% of displayed RFM monetary revenue.
 
-These are historical exploratory findings, not forecasts or causal estimates.
+The Power BI pages provide interactive views of these topics. Dashboard KPI values can differ from notebook findings where the measure definition, filter context, or reporting grain differs. These are historical descriptive findings, not forecasts or causal estimates.
 
-## Visualizations
+## Power BI Report
 
-The notebook includes professional charts for:
+The completed Power BI report contains five pages:
+
+1. **Executive Overview** — headline revenue, order, review, category, and geographic KPIs.
+2. **Sales & Product Analysis** — product revenue, category performance, product pricing, and monthly revenue.
+3. **Customer Analytics** — customer counts, repeat purchasing, customer order frequency, customer revenue, and state-level analysis.
+4. **Order & Delivery Performance** — order status, delivered orders, delivery duration, on-time delivery, and monthly delivery performance.
+5. **Payment & Revenue Analysis** — payment value, transaction volume, payment methods, installments, and payment value patterns.
+
+The final report file is available at [powerbi/dashboard/olist_ecommerce_dashboard_final.pbix](powerbi/dashboard/olist_ecommerce_dashboard_final.pbix).
+
+Supporting Power BI documentation:
+
+- [Dashboard build guide](powerbi/docs/dashboard_build_guide.md)
+- [Data model](powerbi/docs/data_model.md)
+- [KPI dictionary](powerbi/docs/kpi_dictionary.md)
+- [Reviewed DAX measures](powerbi/dax/reviewed_measures.dax)
+- [Power BI theme](powerbi/theme/olist_theme.json)
+- [Validation results](powerbi/docs/validation_results.md)
+
+## Notebook Visualizations
+
+The notebook includes charts for:
 
 - Monthly item revenue and delivered-order volume
 - Revenue compared with order volume
@@ -101,8 +148,7 @@ The notebook includes professional charts for:
 - Customer order-frequency distribution
 - Customer item-revenue distribution
 - Repeat-versus-one-time customer metrics
-- RFM customer-segment counts
-- RFM segment revenue contributions
+- RFM customer-segment counts and revenue contributions
 
 ## Setup and Execution
 
@@ -137,7 +183,7 @@ python -m ipykernel install --user --name olist-ecommerce --display-name "Olist 
 
 Open [notebooks/01_data_exploration.ipynb](notebooks/01_data_exploration.ipynb) in Jupyter Lab or VS Code, select the `Olist E-Commerce` kernel, and run all cells from a fresh kernel.
 
-The notebook uses paths relative to the `notebooks/` directory. Keeping the notebook in this location and the data in `data/raw/` and `data/processed/` preserves the expected paths.
+The notebook uses paths relative to the `notebooks/` directory. Keep the notebook in this location and the data in `data/raw/` and `data/processed/` to preserve the expected paths.
 
 ## Data Quality and Limitations
 
@@ -160,24 +206,10 @@ The notebook uses paths relative to the `notebooks/` directory. Keeping the note
 - [x] Customer frequency analysis
 - [x] RFM customer segmentation
 - [x] SQL database schema, validation, and business queries
-- [x] Power BI dashboard PBIX and supporting DAX/model documentation
+- [x] Five-page Power BI report and dashboard screenshots
+- [x] Power BI DAX measures and supporting documentation
 - [ ] Reusable Python pipeline
-- [ ] Complete and validate the proposed 4-page Power BI dashboard
 - [ ] Cohort, profit, refund, and retention analysis
-
-## Power BI Improvement Assets
-
-The current PBIX is `powerbi/dashboard/olist_ecommerce_dashboard-v2.pbix`. Supporting documentation and reviewed DAX are included. The improvement plan describes further work; it does not claim the four-page design is already implemented.
-
-- [Dashboard improvement plan](powerbi/docs/dashboard_improvement_plan.md)
-- [Recommended data model](powerbi/docs/data_model.md)
-- [KPI dictionary](powerbi/docs/kpi_dictionary.md)
-- [Reviewed DAX measures](powerbi/dax/reviewed_measures.dax)
-- [Professional theme](powerbi/theme/olist_theme.json)
-- [Dashboard build guide](powerbi/docs/dashboard_build_guide.md)
-- [CSV validation results](powerbi/docs/validation_results.md)
-
-These assets define the recommended model and four-page report, but they do not modify the PBIX. The PBIX must be rebuilt or edited and saved through Power BI Desktop using the documented workflow.
 
 ## Author
 
